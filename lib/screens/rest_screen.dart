@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import '../services/rest_service.dart';
+import '../widgets/user_card.dart';
 
 class RestScreen extends StatefulWidget {
   const RestScreen({super.key});
 
   @override
-  _RestScreenState createState() => _RestScreenState();
+  State<RestScreen> createState() => _RestScreenState();
 }
 
 class _RestScreenState extends State<RestScreen> {
-
   late Future<List<dynamic>> users;
 
   @override
@@ -20,20 +20,19 @@ class _RestScreenState extends State<RestScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-      appBar: AppBar(title: Text("Usuarios (REST API)")),
-
+      appBar: AppBar(
+        title: const Text("Usuarios (REST API)"),
+      ),
       body: FutureBuilder(
         future: users,
         builder: (context, snapshot) {
-
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (snapshot.hasError) {
-            return Center(child: Text("Error"));
+            return const Center(child: Text("Error cargando usuarios"));
           }
 
           final data = snapshot.data as List;
@@ -41,15 +40,12 @@ class _RestScreenState extends State<RestScreen> {
           return ListView.builder(
             itemCount: data.length,
             itemBuilder: (context, index) {
-
-              return ListTile(
-                title: Text(data[index]["name"]),
-                subtitle: Text(data[index]["email"]),
+              return UserCard(
+                name: data[index]["name"],
+                email: data[index]["email"],
               );
-
             },
           );
-
         },
       ),
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class GraphQLScreen extends StatelessWidget {
+  GraphQLScreen({super.key});
 
   final String query = """
   query {
@@ -15,19 +16,17 @@ class GraphQLScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
-        title: Text("Países (GraphQL API)"),
+        title: const Text("Países (GraphQL API)"),
       ),
       body: Query(
         options: QueryOptions(
           document: gql(query),
         ),
         builder: (result, {fetchMore, refetch}) {
-
           if (result.isLoading) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (result.hasException) {
@@ -39,21 +38,29 @@ class GraphQLScreen extends StatelessWidget {
           return ListView.builder(
             itemCount: countries.length,
             itemBuilder: (context, index) {
-
-              return ListTile(
-                leading: Text(
-                  countries[index]["emoji"],
-                  style: TextStyle(fontSize: 24),
+              return Card(
+                elevation: 4,
+                margin:
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15),
                 ),
-                title: Text(countries[index]["name"]),
-                subtitle: Text(
-                  countries[index]["capital"] ?? "Sin capital",
+                child: ListTile(
+                  leading: Text(
+                    countries[index]["emoji"],
+                    style: const TextStyle(fontSize: 28),
+                  ),
+                  title: Text(
+                    countries[index]["name"],
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    countries[index]["capital"] ?? "Sin capital",
+                  ),
                 ),
               );
-
             },
           );
-
         },
       ),
     );
